@@ -7,6 +7,9 @@ from pathlib import Path
 
 from .exceptions import ConfigurationError
 
+DEFAULT_ENV_VAR = "NAGIOS_PASSWORD"
+DEFAULT_ENV_FILE = ".env"
+
 
 @dataclass
 class NagiosConfig:
@@ -47,7 +50,7 @@ def load_config(config_path: str = "nagioscli.ini") -> NagiosConfig:
 
     config.read(config_file)
 
-    return _parse_config(config)
+    return _parse_config(config, Path(config_file).parent)
 
 
 def _find_config_file(config_path: str) -> str | None:
@@ -80,7 +83,65 @@ def _find_config_file(config_path: str) -> str | None:
     return config_path
 
 
-def _parse_config(config: configparser.ConfigParser) -> NagiosConfig:
+def _read_env_file(path: Path) -> dict[str, str]:
+    """Read ``KEY=VALUE`` pairs from a ``.env`` file (ken #1275).
+
+    Minimal, dependency-free parser: one pair per line, split on the first
+    ``=``; blank lines, ``#`` comments and lines without ``=`` are skipped;
+    an ``export`` prefix is tolerated; key and value are stripped and one
+    pair of identical enclosing quotes is removed. No ``${VAR}`` expansion,
+    multi-line values or escapes. A missing or unreadable file yields
+    nothing.
+
+    Args:
+        path: The ``.env`` file
+
+    Returns:
+        Mapping of keys to values (the last assignment of a key wins)
+    """
+    try:
+        text = path.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError):
+        return {}
+    values: dict[str, str] = {}
+    for raw in text.removeprefix("\ufeff").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        key, sep, value = line.removeprefix("export ").partition("=")
+        if not sep:
+            continue
+        value = value.strip()
+        quote = value[:1]
+        if quote in {'"', "'"} and value[1:].endswith(quote):
+            value = value[1:-1]
+        values[key.strip()] = value
+    return values
+
+
+def _env_var_password(auth_section: configparser.SectionProxy, config_dir: Path) -> str | None:
+    """Resolve the ``method = env_var`` password (ken #1275).
+
+    Order: ``os.environ[env_var]`` when set and non-empty, then the same
+    key in ``env_file`` (default ``.env``, a relative path being resolved
+    against the nagioscli.ini directory, ``~`` expanded), then None. The
+    environment is only read, never modified.
+
+    Args:
+        auth_section: The ``[auth]`` section
+        config_dir: Directory of the nagioscli.ini in use
+
+    Returns:
+        The password, or None when neither source has a non-empty value
+    """
+    env_var = auth_section.get("env_var", DEFAULT_ENV_VAR)
+    if password := os.environ.get(env_var):
+        return password
+    env_file = config_dir / Path(auth_section.get("env_file", DEFAULT_ENV_FILE)).expanduser()
+    return _read_env_file(env_file).get(env_var) or None
+
+
+def _parse_config(config: configparser.ConfigParser, config_dir: Path) -> NagiosConfig:
     """Parse configuration into NagiosConfig object."""
     if "nagios" not in config:
         raise ConfigurationError("Missing [nagios] section in configuration")
@@ -110,8 +171,7 @@ def _parse_config(config: configparser.ConfigParser) -> NagiosConfig:
         elif method == "pass_path":
             pass_path = auth_section.get("pass_path")
         elif method == "env_var":
-            env_var = auth_section.get("env_var", "NAGIOS_PASSWORD")
-            password = os.environ.get(env_var)
+            password = _env_var_password(auth_section, config_dir)
         elif method == "vouch_cookie":
             vouch_cookie = auth_section.get("vouch_cookie")
         elif method == "nginx_token":

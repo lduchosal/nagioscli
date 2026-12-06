@@ -12,7 +12,9 @@ const {
   loadCachedVouchToken,
   loadConfig,
   parseConfig,
+  parseEnvFile,
   parseIni,
+  readEnvFile,
   readPass,
 } = require('../src/config');
 
@@ -132,6 +134,66 @@ test('loadConfig: reads the file found, reports when there is none', () => {
   assert.equal(cfg.configFile, file);
   assert.equal(cfg.password, 'pw');
   assert.equal(typeof loadConfig(root).url, 'string');
+});
+
+test('parseEnvFile: comments, export, trimming, quotes, = in value, BOM, CRLF', () => {
+  assert.deepEqual(
+    parseEnvFile(
+      '\uFEFF# comment\n\nnoequals\nA=1\nexport B = two \n  C=3  \r\nD="dq # kept"\nS=\'sq\'\nQ=b=c\nM="mismatch\'\nE=\nO="\n',
+    ),
+    {
+      A: '1',
+      B: 'two',
+      C: '3',
+      D: 'dq # kept',
+      S: 'sq',
+      Q: 'b=c',
+      M: '"mismatch\'',
+      E: '',
+      O: '"',
+    },
+  );
+});
+
+test('readEnvFile: missing, directory or non-UTF-8 file yields nothing', () => {
+  const dir = tmpdir();
+  fs.mkdirSync(path.join(dir, 'dir.env'));
+  fs.writeFileSync(path.join(dir, 'bin.env'), Buffer.from([0x41, 0x3d, 0xff, 0xfe, 0x0a]));
+  assert.deepEqual(readEnvFile(path.join(dir, 'missing.env')), {});
+  assert.deepEqual(readEnvFile(path.join(dir, 'dir.env')), {});
+  assert.deepEqual(readEnvFile(path.join(dir, 'bin.env')), {});
+});
+
+test('env_var: environment first, then env_file next to the ini, then null (ken #1275)', () => {
+  const home = tmpdir();
+  const conf = path.join(tmpdir(), 'conf');
+  fs.mkdirSync(conf);
+  const ini = (extra = '') =>
+    fs.writeFileSync(path.join(conf, 'nagioscli.ini'), `${BASE}[auth]\nmethod = env_var\n${extra}`);
+  const pw = (env = {}) => loadConfig(conf, env, home).password;
+  ini();
+  assert.equal(pw(), null); // no .env
+  fs.writeFileSync(path.join(conf, '.env'), "export NAGIOS_PASSWORD='s3cr=t'\n");
+  assert.equal(pw(), 's3cr=t'); // .env beside the ini, whatever the cwd
+  assert.equal(pw({ NAGIOS_PASSWORD: 'shell' }), 'shell'); // environment wins
+  assert.equal(pw({ NAGIOS_PASSWORD: '' }), 's3cr=t'); // empty env falls back
+  fs.writeFileSync(path.join(conf, '.env'), 'NAGIOS_PASSWORD=\n');
+  assert.equal(pw(), null); // empty value counts as absent
+  // custom env_var + relative env_file in a sub-folder
+  fs.mkdirSync(path.join(conf, 'secrets'));
+  fs.writeFileSync(path.join(conf, 'secrets', 'n.env'), 'NAGIOS_PASSWORD=no\nMY_PW="yes"\n');
+  ini('env_var = MY_PW\nenv_file = secrets/n.env\n');
+  assert.equal(pw(), 'yes');
+  // absolute env_file, then ~ expanded against home
+  fs.writeFileSync(path.join(home, 'abs.env'), 'NAGIOS_PASSWORD=abs\n');
+  ini(`env_file = ${path.join(home, 'abs.env')}\n`);
+  assert.equal(pw(), 'abs');
+  ini('env_file = ~/abs.env\n');
+  assert.equal(pw(), 'abs');
+  // the given environment is never written
+  const env = {};
+  pw(env);
+  assert.deepEqual(env, {});
 });
 
 test('loadCachedVouchToken: ~/.nagioscli_token, trimmed; empty or missing is null', () => {

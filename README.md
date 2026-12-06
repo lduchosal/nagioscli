@@ -184,7 +184,26 @@ username = admin
 [auth]
 method = env_var
 env_var = NAGIOS_PASSWORD
+env_file = .env   ; optional, default .env
 ```
+
+The password is resolved in this order:
+
+1. `$NAGIOS_PASSWORD` (the `env_var` name) when set and non-empty — the
+   environment always wins (CI, one-off overrides);
+2. otherwise the same key in `env_file`, so `nagioscli.ini` can be
+   versioned without a secret while the password lives in an unversioned,
+   `chmod 600` `.env` beside it — no `set -a; . ./.env` needed in each
+   shell, cron or agent session;
+3. otherwise no password (`No password configured`).
+
+A relative `env_file` is resolved against the directory of the
+`nagioscli.ini` in use (not the current directory); absolute paths and `~`
+are accepted. A missing or unreadable file is ignored, and the environment
+is never modified. Accepted format: one `KEY=VALUE` per line (split on the
+first `=`), `#` comments, optional `export` prefix, one pair of enclosing
+`"…"` or `'…'` quotes removed; an empty value counts as absent. No
+`${VAR}` expansion, multi-line values or escapes.
 
 #### Vouch Proxy (SSO/OAuth)
 

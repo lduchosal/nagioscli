@@ -17,6 +17,7 @@ const path = require('node:path');
 const CONFIG_NAME = 'nagioscli.ini';
 const TOKEN_CACHE_NAME = '.nagioscli_token';
 const DEFAULT_ENV_VAR = 'NAGIOS_PASSWORD';
+const DEFAULT_ENV_FILE = '.env';
 const DEFAULT_TIMEOUT = 30;
 const DEFAULT_START_TIME_FORMAT = '%m-%d-%Y %H:%M:%S';
 const PASS_TIMEOUT_MS = 10000;
@@ -113,6 +114,58 @@ function parseIni(text) {
 }
 
 /**
+ * `.env` text to a map, like nagioscli's _read_env_file (ken #1275): one
+ * `KEY=VALUE` per line split on the first `=`, blank / `#` / `=`-less lines
+ * skipped, `export ` prefix tolerated, key and value trimmed, one pair of
+ * identical enclosing quotes removed. No `${VAR}`, multi-line or escapes.
+ * @param {string} text
+ * @returns {Record<string, string>}
+ */
+function parseEnvFile(text) {
+  /** @type {Record<string, string>} */
+  const values = {};
+  for (const raw of text.replace(/^\uFEFF/, '').split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line || line.startsWith('#')) continue;
+    const body = line.startsWith('export ') ? line.slice('export '.length) : line;
+    const eq = body.indexOf('=');
+    if (eq < 0) continue;
+    let value = body.slice(eq + 1).trim();
+    if (value.length >= 2 && value[0] === value.at(-1) && (value[0] === '"' || value[0] === "'")) {
+      value = value.slice(1, -1);
+    }
+    values[body.slice(0, eq).trim()] = value;
+  }
+  return values;
+}
+
+/**
+ * Pairs of a `.env` file; a missing, unreadable or non-UTF-8 file yields none.
+ * @param {string} file
+ * @returns {Record<string, string>}
+ */
+function readEnvFile(file) {
+  try {
+    return parseEnvFile(new TextDecoder('utf-8', { fatal: true }).decode(fs.readFileSync(file)));
+  } catch {
+    return {};
+  }
+}
+
+/**
+ * Absolute path of `[auth] env_file`: `~` / `~/` expanded, a relative path
+ * resolved against the nagioscli.ini directory (never the cwd).
+ * @param {string} envFile
+ * @param {string} configDir
+ * @param {string} home
+ * @returns {string}
+ */
+function resolveEnvFile(envFile, configDir, home) {
+  const expanded = envFile === '~' || envFile.startsWith('~/') ? home + envFile.slice(1) : envFile;
+  return path.resolve(configDir, expanded);
+}
+
+/**
  * configparser getboolean().
  * @param {string | undefined} raw
  * @param {boolean} fallback
@@ -144,11 +197,15 @@ function parseInteger(raw, fallback, key) {
  * The credential fields of nagioscli's _parse_config: one [auth] method,
  * or `[nagios] password` when there is no [auth] section. An unknown
  * method yields no credential (the CLI ignores it the same way).
+ * `env_var`: the environment when set and non-empty, else the same key in
+ * `env_file` (read only, process.env is never written), else null.
  * @param {Record<string, Record<string, string>>} ini
  * @param {Record<string, string | undefined>} env
+ * @param {string} configDir directory of the nagioscli.ini in use
+ * @param {string} home for `~` in env_file
  * @returns {Pick<NagiosConfig, 'password' | 'passPath' | 'vouchCookie' | 'nginxToken'>}
  */
-function resolveAuth(ini, env) {
+function resolveAuth(ini, env, configDir, home) {
   const creds = { password: null, passPath: null, vouchCookie: null, nginxToken: null };
   const auth = ini.auth;
   if (!auth) return { ...creds, password: ini.nagios.password || null };
@@ -156,7 +213,9 @@ function resolveAuth(ini, env) {
   if (method === 'password') return { ...creds, password: auth.password || null };
   if (method === 'pass_path') return { ...creds, passPath: auth.pass_path || null };
   if (method === 'env_var') {
-    return { ...creds, password: env[auth.env_var || DEFAULT_ENV_VAR] || null };
+    const name = auth.env_var || DEFAULT_ENV_VAR;
+    const envFile = resolveEnvFile(auth.env_file || DEFAULT_ENV_FILE, configDir, home);
+    return { ...creds, password: env[name] || readEnvFile(envFile)[name] || null };
   }
   if (method === 'vouch_cookie') return { ...creds, vouchCookie: auth.vouch_cookie || null };
   // nginx_token: the CLI tests `is not None`, so an empty value still counts.
@@ -169,9 +228,10 @@ function resolveAuth(ini, env) {
  * @param {string} text
  * @param {string} configFile
  * @param {Record<string, string | undefined>} env
+ * @param {string} [home] for `~` in [auth] env_file
  * @returns {NagiosConfig}
  */
-function parseConfig(text, configFile, env) {
+function parseConfig(text, configFile, env, home = os.homedir()) {
   const ini = parseIni(text);
   if (!ini.nagios) throw new ConfigError('Missing [nagios] section in configuration');
   const url = ini.nagios.url;
@@ -183,7 +243,7 @@ function parseConfig(text, configFile, env) {
     configFile,
     url: url.replace(/\/+$/, ''),
     username,
-    ...resolveAuth(ini, env),
+    ...resolveAuth(ini, env, path.dirname(configFile), home),
     timeout: parseInteger(settings.timeout, DEFAULT_TIMEOUT, 'timeout'),
     // Default false on purpose, like the CLI: self-signed Nagios is the norm.
     verifySsl: parseBool(settings.verify_ssl, false, 'verify_ssl'),
@@ -205,7 +265,7 @@ function loadConfig(startDir, env = process.env, home = os.homedir()) {
       'No nagioscli.ini found (workspace and parents, ~/.nagioscli.ini, /usr/local/etc).',
     );
   }
-  return parseConfig(fs.readFileSync(configFile, 'utf8'), configFile, env);
+  return parseConfig(fs.readFileSync(configFile, 'utf8'), configFile, env, home);
 }
 
 /**
@@ -298,6 +358,8 @@ module.exports = {
   loadCachedVouchToken,
   loadConfig,
   parseConfig,
+  parseEnvFile,
   parseIni,
+  readEnvFile,
   readPass,
 };

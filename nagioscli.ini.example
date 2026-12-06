@@ -11,6 +11,9 @@ method = pass_path
 pass_path = nagios/admin
 # For method = env_var:
 # env_var = NAGIOS_PASSWORD
+# Falls back to that key in a .env beside this file when the variable is
+# unset or empty (relative to this file's directory; absolute and ~ accepted):
+# env_file = .env
 
 [settings]
 timeout = 30
