@@ -4,6 +4,7 @@ title: "NAGIOSCLI / Upstream bug — ServiceStatus CRITICAL/UNKNOWN inversés"
 status: done
 who: "Claude"
 due_date: 
+updated_at: 2026-05-31T19:16:36
 classified_at: 2026-05-31T19:13:17
 classified_by: "key:c6597e8c-4d84-44f1-821e-8f9ad6720cf6"
 section: core/models
@@ -103,4 +104,4 @@ Found while migrating 2113.ch monitoring scripts (scripts/nagios_problems.py et 
 - HostStatus left untouched — confirmed correct per the bug report and unchanged tests still pass.
 ---
 
-[← retour à core/models](index.md) · [voir log](../../log.md)
+[← retour à core/models](index.md) · [voir log](../../log/2026-05-31.md)

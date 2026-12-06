@@ -4,6 +4,7 @@ title: "NAGIOSCLI / Decodage UTF-8 strict - une sortie de plugin en cp1252 fait 
 status: review
 who: "luc.duchosal"
 due_date: 
+updated_at: 2026-09-16T17:57:34
 classified_at: 2026-09-16T17:57:35
 classified_by: "key:c6597e8c-4d84-44f1-821e-8f9ad6720cf6"
 section: core/client
@@ -161,4 +162,4 @@ compte plusieurs postes dans ce cas.
   préfixé `nagioscli.` pour ne pas entrer en collision dans le registre global des codecs.
 ---
 
-[← retour à core/client](index.md) · [voir log](../../log.md)
+[← retour à core/client](index.md) · [voir log](../../log/2026-09-16.md)

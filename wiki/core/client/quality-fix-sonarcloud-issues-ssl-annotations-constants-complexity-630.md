@@ -4,6 +4,7 @@ title: "QUALITY / Fix SonarCloud issues (SSL annotations, constants, complexity)
 status: done
 who: "Claude"
 due_date: 
+updated_at: 2026-06-02T16:10:20
 classified_at: 2026-06-02T08:29:17
 classified_by: "key:c6597e8c-4d84-44f1-821e-8f9ad6720cf6"
 section: core/client
@@ -49,4 +50,4 @@ Commit `9b025b8` — *refactor: address SonarCloud issues (SSL annotations, cons
 - Les helpers `_emit_*` sont aussi privés au module — pas de dépendance externe à maintenir.
 ---
 
-[← retour à core/client](index.md) · [voir log](../../log.md)
+[← retour à core/client](index.md) · [voir log](../../log/2026-06-02.md)

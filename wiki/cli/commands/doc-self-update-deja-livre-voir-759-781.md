@@ -4,6 +4,7 @@ title: "DOC / self-update déjà livré (voir #759)"
 status: done
 who: "Claude"
 due_date: 
+updated_at: 2026-06-10T23:24:08
 classified_at: 2026-06-09T15:33:00
 classified_by: "key:c6597e8c-4d84-44f1-821e-8f9ad6720cf6"
 section: cli/commands
@@ -59,4 +60,4 @@ Cette tâche est purement un marqueur pour signaler le doublon de
 demande — aucun code à modifier, aucun bump de version.
 ---
 
-[← retour à cli/commands](index.md) · [voir log](../../log.md)
+[← retour à cli/commands](index.md) · [voir log](../../log/2026-06-09.md)

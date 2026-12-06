@@ -4,6 +4,7 @@ title: "CORE / status service plante sur un service en PENDING (status 1)"
 status: review
 who: "Claude"
 due_date: 
+updated_at: 2026-09-18T10:19:42
 classified_at: 2026-09-18T10:19:43
 classified_by: "key:c6597e8c-4d84-44f1-821e-8f9ad6720cf6"
 section: core/models
@@ -151,4 +152,4 @@ tout code ajouté en amont par une version future de Nagios.
   recherche par `int` dans une table indexée par membres d'enum.
 ---
 
-[← retour à core/models](index.md) · [voir log](../../log.md)
+[← retour à core/models](index.md) · [voir log](../../log/2026-09-18.md)

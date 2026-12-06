@@ -4,6 +4,7 @@ title: "CLI / self-update command"
 status: done
 who: "Claude"
 due_date: 
+updated_at: 2026-06-09T07:32:50
 classified_at: 2026-06-07T13:42:20
 classified_by: "key:c6597e8c-4d84-44f1-821e-8f9ad6720cf6"
 section: cli/commands
@@ -119,4 +120,4 @@ structure de `../semacli/tests/unit/test_self_update.py` :
   "stdlib urllib on purpose".
 ---
 
-[← retour à cli/commands](index.md) · [voir log](../../log.md)
+[← retour à cli/commands](index.md) · [voir log](../../log/2026-06-07.md)

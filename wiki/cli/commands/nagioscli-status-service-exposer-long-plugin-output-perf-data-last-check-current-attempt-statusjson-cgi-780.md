@@ -4,6 +4,7 @@ title: "NAGIOSCLI / status service: exposer long_plugin_output, perf_data, last_
 status: done
 who: "Claude"
 due_date: 
+updated_at: 2026-06-10T23:24:16
 classified_at: 2026-06-09T15:18:46
 classified_by: "key:c6597e8c-4d84-44f1-821e-8f9ad6720cf6"
 section: cli/commands
@@ -159,4 +160,4 @@ historiques renommées préservées (`plugin_output`→`output`,
 Version publiée : voir CHANGELOG / PyPI (bump effectué par `publish.sh`).
 ---
 
-[← retour à cli/commands](index.md) · [voir log](../../log.md)
+[← retour à cli/commands](index.md) · [voir log](../../log/2026-06-09.md)

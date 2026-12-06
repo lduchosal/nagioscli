@@ -43,33 +43,48 @@ main a{color:#0969da}
 .wiki-nav{margin-top:20px;padding-top:12px;border-top:1px solid #d0d7de;
   font-size:13px;color:#57606a}
 .wiki-nav a{color:#0969da}
-</style></head><body><div class="layout"><nav class="sidebar"><h1>kenboard wiki</h1><ul><li><a href="../index.html">Home</a></li><li style="padding-left:0px"><a href="../../cli/index.html">CLI layer</a></li><li style="padding-left:12px"><a href="../../cli/commands/index.html" class="current">CLI commands</a></li><li style="padding-left:0px"><a href="../../core/index.html">Core</a></li><li style="padding-left:12px"><a href="../../core/models/index.html">Core / models</a></li><li style="padding-left:12px"><a href="../../core/client/index.html">Core / client</a></li><li style="padding-left:0px"><a href="../../services/index.html">Services</a></li><li style="padding-left:0px"><a href="../../vscode/index.html">VS Code extension</a></li><li style="padding-left:0px"><a href="../../tests/index.html">Tests</a></li><li style="padding-left:0px"><a href="../../packaging/index.html">Packaging & tooling</a></li><li style="padding-left:0px"><a href="../../docs/index.html">Documentation</a></li></ul></nav><main><div class="fullscreen-card"><div class="fullscreen-header"><span class="fullscreen-id">#780</span><span class="fullscreen-status status-done">done</span></div><h2 class="fullscreen-title">NAGIOSCLI / status service: exposer long_plugin_output, perf_data, last_check, current_attempt (statusjson.cgi)</h2><div class="fullscreen-meta"><div class="task-avatar" style="background:#0a3069">C</div><span class="fs-who">Claude</span><span>Classified 2026-06-09</span><span>by key:c6597e8c-4d84-44f1-821e-8f9ad6720cf6</span></div><div class="fullscreen-desc"><h2>Problème</h2>
+/* Page footer (#743, #999, #1014) — task last-modified stamp only. */
+.wiki-footer{margin-top:40px;padding-top:12px;border-top:1px solid #d0d7de;
+  font-size:11px;color:#57606a;text-align:right}
+/* Search (#1178) — box at the top of <main>, results on search.html. */
+.wiki-search{margin:0 0 24px}
+.wiki-search input{width:100%;box-sizing:border-box;padding:8px 12px;font-size:14px;
+  border:1px solid #d0d7de;border-radius:6px;background:#f6f8fa}
+.wiki-search input:focus{outline:2px solid #0969da;background:#fff}
+.wiki-search-count{font-size:13px;color:#57606a}
+.wiki-search-list{list-style:none;padding:0}
+.wiki-search-list li{margin:0 0 14px}
+.wiki-search-section{margin-left:8px;font-size:11px;color:#57606a;background:#f6f8fa;
+  padding:2px 8px;border-radius:10px}
+.wiki-search-snippet{font-size:13px;color:#57606a;line-height:1.5;margin-top:2px}
+.wiki-search-list mark{background:#fff8c5;color:inherit}
+</style></head><body><div class="layout"><nav class="sidebar"><h1>kenboard wiki</h1><ul><li><a href="../../index.html">Home</a></li><li style="padding-left:0px"><a href="../index.html">CLI layer</a></li><li style="padding-left:12px"><a href="index.html" class="current">CLI commands</a></li><li style="padding-left:0px"><a href="../../core/index.html">Core</a></li><li style="padding-left:12px"><a href="../../core/models/index.html">Core / models</a></li><li style="padding-left:12px"><a href="../../core/client/index.html">Core / client</a></li><li style="padding-left:0px"><a href="../../services/index.html">Services</a></li><li style="padding-left:0px"><a href="../../vscode/index.html">VS Code extension</a></li><li style="padding-left:0px"><a href="../../tests/index.html">Tests</a></li><li style="padding-left:0px"><a href="../../packaging/index.html">Packaging & tooling</a></li><li style="padding-left:0px"><a href="../../docs/index.html">Documentation</a></li><li style="padding-left:0px"><a href="../../log/index.html">Journal</a></li><li style="padding-left:12px"><a href="../../log/2026-12-06.html">2026-12-06</a></li><li style="padding-left:12px"><a href="../../log/2026-11-25.html">2026-11-25</a></li><li style="padding-left:12px"><a href="../../log/2026-10-02.html">2026-10-02</a></li><li style="padding-left:12px"><a href="../../log/2026-09-18.html">2026-09-18</a></li><li style="padding-left:12px"><a href="../../log/2026-09-16.html">2026-09-16</a></li><li style="padding-left:12px"><a href="../../log/2026-07-28.html">2026-07-28</a></li><li style="padding-left:12px"><a href="../../log/2026-06-11.html">2026-06-11</a></li><li style="padding-left:12px"><a href="../../log/2026-06-09.html">2026-06-09</a></li><li style="padding-left:12px"><a href="../../log/2026-06-07.html">2026-06-07</a></li><li style="padding-left:12px"><a href="../../log/2026-06-02.html">2026-06-02</a></li><li style="padding-left:12px"><a href="../../log/2026-05-31.html">2026-05-31</a></li></ul></nav><main><form class="wiki-search" action="../../search.html" method="get" role="search"><input type="search" name="q" placeholder="Rechercher dans le wiki…" aria-label="Rechercher dans le wiki" autocomplete="off"></form><div class="fullscreen-card"><div class="fullscreen-header"><span class="fullscreen-id">#780</span><span class="fullscreen-status status-done">done</span></div><h2 class="fullscreen-title">NAGIOSCLI / status service: exposer long_plugin_output, perf_data, last_check, current_attempt (statusjson.cgi)</h2><div class="fullscreen-meta"><div class="task-avatar" style="background:#0a3069">C</div><span class="fs-who">Claude</span><span>Classified 2026-06-09</span><span>by key:c6597e8c-4d84-44f1-821e-8f9ad6720cf6</span></div><div class="fullscreen-desc"><h2>Problème</h2>
 <p><code>nagioscli status service &lt;host&gt; &lt;svc&gt; --json</code> ne ramène que ~7 champs synthétiques :</p>
 <pre><code class="language-json">{
-  &quot;host&quot;: &quot;...&quot;, &quot;service&quot;: &quot;...&quot;,
-  &quot;status&quot;: 16, &quot;status_text&quot;: &quot;CRITICAL&quot;,
-  &quot;output&quot;: &quot;DF CRITICAL - zroot/backup is 95.35 (outside range 0:95)&quot;,
-  &quot;checks_enabled&quot;: true, &quot;notifications_enabled&quot;: true,
-  &quot;acknowledged&quot;: true, &quot;downtime&quot;: false
+  "host": "...", "service": "...",
+  "status": 16, "status_text": "CRITICAL",
+  "output": "DF CRITICAL - zroot/backup is 95.35 (outside range 0:95)",
+  "checks_enabled": true, "notifications_enabled": true,
+  "acknowledged": true, "downtime": false
 }
 </code></pre>
 <p>Insuffisant pour faire un vrai triage depuis le laptop / un agent : il manque le détail multi-ligne du plugin, les perfdata, l'historique d'état, le compteur d'attempts (soft/hard), la santé du check lui-même.</p>
 <h2>Source dispo (mais pas exposée)</h2>
 <p><code>statusjson.cgi?query=service&amp;hostname=…&amp;servicedescription=…</code> retourne déjà <code>data.service</code> avec tout ce qu'il faut. Exemple <code>mail2/DISK</code> (warning courant) :</p>
 <pre><code class="language-json">{
-  &quot;plugin_output&quot;: &quot;DF CRITICAL - zroot/backup is 95.35 (outside range 0:95)&quot;,
-  &quot;long_plugin_output&quot;: &quot;critical: zroot/backup is 95.35 (outside range 0:95)\n&quot;,
-  &quot;perf_data&quot;: &quot;'zmaildir/mailbox'=53.23;93;95;0 'zroot/ROOT/default'=89.39;93;95;0 'zroot/backup'=95.35;93;95;0 ...&quot;,
-  &quot;max_attempts&quot;: 6, &quot;current_attempt&quot;: 6,
-  &quot;state_type&quot;: 1,
-  &quot;last_check&quot;: 1781010038000, &quot;next_check&quot;: 1781010638000,
-  &quot;last_state_change&quot;: 1780990232000, &quot;last_hard_state_change&quot;: 1780990232000,
-  &quot;last_time_ok&quot;: 1780558512000, &quot;last_time_warning&quot;: 1780990232000, &quot;last_time_critical&quot;: 1781010038000,
-  &quot;last_notification&quot;: 0, &quot;current_notification_number&quot;: 21,
-  &quot;problem_has_been_acknowledged&quot;: true, &quot;acknowledgement_type&quot;: 2,
-  &quot;execution_time&quot;: 2.06, &quot;latency&quot;: 0.02,
-  &quot;scheduled_downtime_depth&quot;: 0,
-  &quot;checks_enabled&quot;: true, &quot;notifications_enabled&quot;: true
+  "plugin_output": "DF CRITICAL - zroot/backup is 95.35 (outside range 0:95)",
+  "long_plugin_output": "critical: zroot/backup is 95.35 (outside range 0:95)\n",
+  "perf_data": "'zmaildir/mailbox'=53.23;93;95;0 'zroot/ROOT/default'=89.39;93;95;0 'zroot/backup'=95.35;93;95;0 ...",
+  "max_attempts": 6, "current_attempt": 6,
+  "state_type": 1,
+  "last_check": 1781010038000, "next_check": 1781010638000,
+  "last_state_change": 1780990232000, "last_hard_state_change": 1780990232000,
+  "last_time_ok": 1780558512000, "last_time_warning": 1780990232000, "last_time_critical": 1781010038000,
+  "last_notification": 0, "current_notification_number": 21,
+  "problem_has_been_acknowledged": true, "acknowledgement_type": 2,
+  "execution_time": 2.06, "latency": 0.02,
+  "scheduled_downtime_depth": 0,
+  "checks_enabled": true, "notifications_enabled": true
 }
 </code></pre>
 <p>Sans <code>perf_data</code>, le triage de <code>mail2/DISK</code> perd l'info-clé : c'est <code>zroot/backup=95.35</code> qui dépasse — les 13 autres datasets sont OK. Avec uniquement <code>output</code>, on doit ssh sur mail2 pour comprendre.</p>
@@ -106,7 +121,7 @@ main a{color:#0969da}
 <li>Pas de régression pour les consommateurs lisant <code>output</code>/<code>status</code>/<code>status_text</code>/<code>acknowledged</code>.</li>
 <li>Bump version, PR upstream lduchosal/nagioscli, mention ken # dans CHANGELOG.</li>
 </ul>
-<hr />
+<hr>
 <h2>Résolution</h2>
 <p>Approche <strong>(1) pass-through avec mapping explicite</strong> : tous les champs
 du payload <code>data.service</code> sont remontés dans <code>--json</code>, avec les clés
@@ -169,4 +184,4 @@ historiques renommées préservées (<code>plugin_output</code>→<code>output</
 <li>Couverture maintenue ≥ 80 % (gate <code>test-cov-xml --cov-fail-under=80</code>).</li>
 <li>Aucun ajout de dépendance runtime ; toujours stdlib <code>urllib</code>.</li>
 </ul>
-<p>Version publiée : voir CHANGELOG / PyPI (bump effectué par <code>publish.sh</code>).</p></div><div class="wiki-nav"><a href="index.html">← retour à cli/commands</a> · <a href="../../log.html">voir log</a></div></div></main></div></body></html>
+<p>Version publiée : voir CHANGELOG / PyPI (bump effectué par <code>publish.sh</code>).</p></div><div class="wiki-nav"><a href="index.html">← retour à cli/commands</a> · <a href="../../log/2026-06-09.html">voir log</a></div></div><footer class="wiki-footer">Modifié le 2026-06-10 23:24:16</footer></main></div></body></html>

@@ -4,6 +4,7 @@ title: "NAGIOSCLI / Upstream bug — check-host uses cmd_typ=17 (= all services)
 status: done
 who: "Claude"
 due_date: 
+updated_at: 2026-05-31T21:39:49
 classified_at: 2026-05-31T21:36:53
 classified_by: "key:c6597e8c-4d84-44f1-821e-8f9ad6720cf6"
 section: core/client
@@ -113,4 +114,4 @@ Option 2 retenue (rename + add) conformément à la recommandation du rapport.
 `force_host_check` and `nagioscli check-host` now do something different from 0.1.16 (host's own check instead of all-services check). Operators wanting the old behavior switch to `check-host-services` / `force_host_services_check`. This is intentional per the bug report's option 2 recommendation — the previous semantics were a bug, the rename preserves the useful side-effect under its honest name.
 ---
 
-[← retour à core/client](index.md) · [voir log](../../log.md)
+[← retour à core/client](index.md) · [voir log](../../log/2026-05-31.md)

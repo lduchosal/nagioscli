@@ -4,6 +4,7 @@ title: "CLI / check-problems force-check tous les services en erreur"
 status: done
 who: "Claude"
 due_date: 
+updated_at: 2026-06-16T17:32:42
 classified_at: 2026-06-11T09:38:30
 classified_by: "key:c6597e8c-4d84-44f1-821e-8f9ad6720cf6"
 section: cli/commands
@@ -70,4 +71,4 @@ filtre optionnel sur le nom du service (ex. `PKGVULN`).
 - Commit 1137431 poussé sur main ; publié via ./publish.sh.
 ---
 
-[← retour à cli/commands](index.md) · [voir log](../../log.md)
+[← retour à cli/commands](index.md) · [voir log](../../log/2026-06-11.md)

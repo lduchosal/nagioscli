@@ -4,6 +4,7 @@ title: "VSCODE / Extension VS Code nagioscli"
 status: done
 who: "Claude"
 due_date: 
+updated_at: 2026-10-02T18:58:20
 classified_at: 2026-10-02T18:58:31
 classified_by: "key:c6597e8c-4d84-44f1-821e-8f9ad6720cf6"
 section: vscode
@@ -46,4 +47,4 @@ Sources analysées : semacli e2fe9f8 / 3f788ac / 879de37 (ken #1131), kenboard 5
 - sdist : n'embarque que `tests/unit/test_vscode_extension.py` (skippé sans `vscode/`).
 ---
 
-[← retour à vscode](index.md) · [voir log](../log.md)
+[← retour à vscode](index.md) · [voir log](../log/2026-10-02.md)

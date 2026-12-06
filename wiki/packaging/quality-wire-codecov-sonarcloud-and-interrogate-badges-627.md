@@ -4,6 +4,7 @@ title: "QUALITY / Wire codecov, SonarCloud and interrogate badges"
 status: done
 who: "Claude"
 due_date: 
+updated_at: 2026-06-02T08:12:48
 classified_at: 2026-07-28T08:56:54
 classified_by: "key:c6597e8c-4d84-44f1-821e-8f9ad6720cf6"
 section: packaging
@@ -38,4 +39,4 @@ CI verte sur tous les jobs (4× build, codecov upload, SonarCloud scan).
 Commits : `bf0fdcd` (README badges), `95b7ccc` (CI wiring).
 ---
 
-[← retour à packaging](index.md) · [voir log](../log.md)
+[← retour à packaging](index.md) · [voir log](../log/2026-07-28.md)

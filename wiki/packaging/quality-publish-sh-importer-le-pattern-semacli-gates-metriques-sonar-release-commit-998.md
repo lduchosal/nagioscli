@@ -4,6 +4,7 @@ title: "QUALITY / publish.sh — importer le pattern semacli (gates metriques + 
 status: done
 who: "Claude"
 due_date: 
+updated_at: 2026-07-28T08:56:38
 classified_at: 2026-07-28T08:15:41
 classified_by: "key:c6597e8c-4d84-44f1-821e-8f9ad6720cf6"
 section: packaging
@@ -59,4 +60,4 @@ Périmètre élargi en cours de tâche (demande utilisateur) : `kenboard/publish
 - Non importé, volontairement : `gh release create` (doublon PyPI via python-publish.yml), `pdm update` auto pendant le publish (un publish ne change pas silencieusement les versions verrouillées — `pdm outdated` en étape soft à la place), étape VCR replay (aucune cassette : tests/integration ne contient qu'un __init__.py), flag `--ci` (publish.sh n'est pas appelé par la CI ici).
 ---
 
-[← retour à packaging](index.md) · [voir log](../log.md)
+[← retour à packaging](index.md) · [voir log](../log/2026-07-28.md)

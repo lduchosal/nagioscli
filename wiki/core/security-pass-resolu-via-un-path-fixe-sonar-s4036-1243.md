@@ -4,6 +4,7 @@ title: "SECURITY / pass résolu via un PATH fixe - Sonar S4036"
 status: review
 who: "Claude"
 due_date: 
+updated_at: 2026-11-25T23:42:08
 classified_at: 2026-11-25T23:42:08
 classified_by: "key:c6597e8c-4d84-44f1-821e-8f9ad6720cf6"
 section: core
@@ -42,4 +43,4 @@ Le gate SonarCloud bloque la release (`new_security_rating` = 2, seuil 1) sur un
 - Gate SonarCloud : revérifié par le `./publish.sh` de release relancé après ce commit.
 ---
 
-[← retour à core](index.md) · [voir log](../log.md)
+[← retour à core](index.md) · [voir log](../log/2026-11-25.md)

@@ -10,4 +10,4 @@ Section: `core/models`
 
 ## Archivé (1)
 
-- [NAGIOSCLI / Upstream bug — ServiceStatus CRITICAL/UNKNOWN inversés](nagioscli-upstream-bug-servicestatus-critical-unknown-invers-s-599.md)
+- [NAGIOSCLI / Upstream bug — ServiceStatus CRITICAL/UNKNOWN inversés](nagioscli-upstream-bug-servicestatus-critical-unknown-inverses-599.md)

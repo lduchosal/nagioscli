@@ -4,6 +4,7 @@ title: "CLI / nagioscli self-update command"
 status: done
 who: "Claude"
 due_date: 
+updated_at: 2026-06-10T23:24:20
 classified_at: 2026-07-28T08:56:56
 classified_by: "key:c6597e8c-4d84-44f1-821e-8f9ad6720cf6"
 section: cli/commands
@@ -83,4 +84,4 @@ mémoriser le nom de la distribution.
 - Downgrade vers une version arbitraire (`--version X.Y.Z`).
 ---
 
-[← retour à cli/commands](index.md) · [voir log](../../log.md)
+[← retour à cli/commands](index.md) · [voir log](../../log/2026-07-28.md)

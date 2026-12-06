@@ -4,6 +4,7 @@ title: "QUALITY / Raise code coverage from 35% to 80%+"
 status: done
 who: "Claude"
 due_date: 
+updated_at: 2026-06-02T16:10:19
 classified_at: 2026-07-28T08:56:55
 classified_by: "key:c6597e8c-4d84-44f1-821e-8f9ad6720cf6"
 section: tests
@@ -54,4 +55,4 @@ Gate `--cov-fail-under=80` ajouté pour éviter toute régression future.
 Build (4× Python versions), codecov upload, SonarCloud scan : tous verts.
 ---
 
-[← retour à tests](index.md) · [voir log](../log.md)
+[← retour à tests](index.md) · [voir log](../log/2026-07-28.md)

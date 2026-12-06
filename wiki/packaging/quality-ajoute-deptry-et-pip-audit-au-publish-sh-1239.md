@@ -4,6 +4,7 @@ title: "QUALITY / Ajoute deptry et pip-audit au publish.sh"
 status: review
 who: "Claude"
 due_date: 
+updated_at: 2026-11-25T23:27:01
 classified_at: 2026-11-25T23:18:47
 classified_by: "key:c6597e8c-4d84-44f1-821e-8f9ad6720cf6"
 section: packaging
@@ -68,4 +69,4 @@ interrogate, vulture, refurb, tests + coverage, et côté VS Code
 - `npm audit` de l'extension (échec pré-existant, 9 advisories dont 4 high) corrigé dans la foulée : `npm audit fix` (undici, markdown-it, @azure/msal-node, fast-uri, qs → `package-lock.json`) + `overrides` dans `vscode/package.json` (`glob ^14.0.6`, `minimatch ^11.0.9`) — même `@vscode/vsce` 4.1.1 reste dans la plage vulnérable via `minimatch ^10.2.6`. `npm audit` : 0 vulnerabilities ; `.vsix` de test identique (12 fichiers) à celui de la 0.1.28.
 ---
 
-[← retour à packaging](index.md) · [voir log](../log.md)
+[← retour à packaging](index.md) · [voir log](../log/2026-11-25.md)

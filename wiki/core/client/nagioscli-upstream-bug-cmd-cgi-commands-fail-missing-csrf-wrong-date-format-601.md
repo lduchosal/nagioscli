@@ -4,6 +4,7 @@ title: "NAGIOSCLI / Upstream bug — cmd.cgi commands fail (missing CSRF + wrong
 status: done
 who: "Claude"
 due_date: 
+updated_at: 2026-05-31T21:04:56
 classified_at: 2026-05-31T20:58:59
 classified_by: "key:c6597e8c-4d84-44f1-821e-8f9ad6720cf6"
 section: core/client
@@ -107,4 +108,4 @@ While migrating 2113.ch monitoring scripts to nagioscli (ken #598). Confirmed vi
 - No public API or CLI signature changed; only additive (`start_time_format` config field defaults to historical behavior).
 ---
 
-[← retour à core/client](index.md) · [voir log](../../log.md)
+[← retour à core/client](index.md) · [voir log](../../log/2026-05-31.md)

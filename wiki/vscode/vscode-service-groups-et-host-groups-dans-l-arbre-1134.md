@@ -4,6 +4,7 @@ title: "VSCODE / Service groups et host groups dans l'arbre"
 status: review
 who: "Claude"
 due_date: 
+updated_at: 2026-10-02T20:58:35
 classified_at: 2026-10-02T20:58:36
 classified_by: "key:c6597e8c-4d84-44f1-821e-8f9ad6720cf6"
 section: vscode
@@ -42,4 +43,4 @@ dans la liste de l'extension, peux-tu ajouter:
 - Extension : 81/81 tests (+10), couverture 100 % lignes / 99,05 % branches / 99,38 % fonctions ; biome et tsc 0.
 ---
 
-[← retour à vscode](index.md) · [voir log](../log.md)
+[← retour à vscode](index.md) · [voir log](../log/2026-10-02.md)
