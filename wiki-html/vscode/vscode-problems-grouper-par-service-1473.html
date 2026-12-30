@@ -1,0 +1,105 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>#1473 — VSCODE / Problems - grouper par SERVICE — kenboard wiki</title><style>body{margin:0;font-family:system-ui,sans-serif;color:#222;background:#fff}
+.layout{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+nav.sidebar{background:#f6f8fa;border-right:1px solid #d0d7de;padding:16px;
+  overflow-y:auto;font-size:13px}
+nav.sidebar h1{font-size:14px;text-transform:uppercase;color:#57606a;margin:0 0 12px}
+nav.sidebar ul{list-style:none;padding:0;margin:0}
+nav.sidebar li{margin:2px 0}
+nav.sidebar a{color:#0969da;text-decoration:none}
+nav.sidebar a:hover{text-decoration:underline}
+nav.sidebar a.current{font-weight:600;color:#1a1a1a}
+main{padding:24px 32px;max-width:900px}
+main h1{margin-top:0}
+main code{background:#f6f8fa;padding:1px 4px;border-radius:3px;font-size:90%}
+main pre{background:#f6f8fa;padding:12px;border-radius:6px;overflow-x:auto}
+main pre code{background:transparent;padding:0}
+main a{color:#0969da}
+/* Task detail (#376f — mirrors templates/modals/task_fullscreen.html) */
+.fullscreen-card{background:#fff;border:1px solid #d0d7de;border-radius:10px;
+  padding:32px 36px;max-width:760px}
+.fullscreen-header{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.fullscreen-id{font-size:12px;color:#57606a;font-weight:600}
+.fullscreen-status{font-size:11px;text-transform:uppercase;letter-spacing:.5px;
+  color:#57606a;background:#f6f8fa;padding:3px 8px;border-radius:10px}
+.fullscreen-status.status-todo{background:#ddf4ff;color:#0969da}
+.fullscreen-status.status-doing{background:#fff8c5;color:#9a6700}
+.fullscreen-status.status-review{background:#dafbe1;color:#1a7f37}
+.fullscreen-status.status-done{background:#eaeef2;color:#57606a}
+.fullscreen-title{font-size:22px;font-weight:700;margin:0 0 16px;line-height:1.3}
+.fullscreen-meta{display:flex;align-items:center;gap:10px;margin-bottom:20px;
+  font-size:13px;color:#57606a}
+.task-avatar{width:28px;height:28px;border-radius:50%;display:flex;
+  align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:12px}
+.fs-who{font-weight:600;color:#222}
+.fullscreen-desc{font-size:14px;line-height:1.7;border-top:1px solid #d0d7de;
+  padding-top:16px}
+.fullscreen-desc h1,.fullscreen-desc h2,.fullscreen-desc h3{margin-top:16px;
+  margin-bottom:8px}
+.fullscreen-desc pre{background:#f6f8fa;border-radius:4px;padding:12px;
+  overflow-x:auto;font-size:12px}
+.fullscreen-desc code{background:#f6f8fa;border-radius:3px;padding:1px 4px;font-size:12px}
+.fullscreen-desc pre code{background:transparent;padding:0}
+.fullscreen-desc ul,.fullscreen-desc ol{padding-left:20px}
+.wiki-nav{margin-top:20px;padding-top:12px;border-top:1px solid #d0d7de;
+  font-size:13px;color:#57606a}
+.wiki-nav a{color:#0969da}
+/* Page footer (#743, #999, #1014) — task last-modified stamp only. */
+.wiki-footer{margin-top:40px;padding-top:12px;border-top:1px solid #d0d7de;
+  font-size:11px;color:#57606a;text-align:right}
+/* Search (#1178) — box at the top of <main>, results on search.html. */
+.wiki-search{margin:0 0 24px}
+.wiki-search input{width:100%;box-sizing:border-box;padding:8px 12px;font-size:14px;
+  border:1px solid #d0d7de;border-radius:6px;background:#f6f8fa}
+.wiki-search input:focus{outline:2px solid #0969da;background:#fff}
+.wiki-search-count{font-size:13px;color:#57606a}
+.wiki-search-list{list-style:none;padding:0}
+.wiki-search-list li{margin:0 0 14px}
+.wiki-search-section{margin-left:8px;font-size:11px;color:#57606a;background:#f6f8fa;
+  padding:2px 8px;border-radius:10px}
+.wiki-search-snippet{font-size:13px;color:#57606a;line-height:1.5;margin-top:2px}
+.wiki-search-list mark{background:#fff8c5;color:inherit}
+</style></head><body><div class="layout"><nav class="sidebar"><h1>kenboard wiki</h1><ul><li><a href="../index.html">Home</a></li><li style="padding-left:0px"><a href="../cli/index.html">CLI layer</a></li><li style="padding-left:12px"><a href="../cli/commands/index.html">CLI commands</a></li><li style="padding-left:0px"><a href="../core/index.html">Core</a></li><li style="padding-left:12px"><a href="../core/models/index.html">Core / models</a></li><li style="padding-left:12px"><a href="../core/client/index.html">Core / client</a></li><li style="padding-left:0px"><a href="../services/index.html">Services</a></li><li style="padding-left:0px"><a href="index.html" class="current">VS Code extension</a></li><li style="padding-left:0px"><a href="../tests/index.html">Tests</a></li><li style="padding-left:0px"><a href="../packaging/index.html">Packaging & tooling</a></li><li style="padding-left:0px"><a href="../docs/index.html">Documentation</a></li><li style="padding-left:0px"><a href="../log/index.html">Journal</a></li><li style="padding-left:12px"><a href="../log/2026-12-30.html">2026-12-30</a></li><li style="padding-left:12px"><a href="../log/2026-12-06.html">2026-12-06</a></li><li style="padding-left:12px"><a href="../log/2026-11-25.html">2026-11-25</a></li><li style="padding-left:12px"><a href="../log/2026-10-02.html">2026-10-02</a></li><li style="padding-left:12px"><a href="../log/2026-09-18.html">2026-09-18</a></li><li style="padding-left:12px"><a href="../log/2026-09-16.html">2026-09-16</a></li><li style="padding-left:12px"><a href="../log/2026-07-28.html">2026-07-28</a></li><li style="padding-left:12px"><a href="../log/2026-06-11.html">2026-06-11</a></li><li style="padding-left:12px"><a href="../log/2026-06-09.html">2026-06-09</a></li><li style="padding-left:12px"><a href="../log/2026-06-07.html">2026-06-07</a></li><li style="padding-left:12px"><a href="../log/2026-06-02.html">2026-06-02</a></li><li style="padding-left:12px"><a href="../log/2026-05-31.html">2026-05-31</a></li></ul></nav><main><form class="wiki-search" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Rechercher dans le wiki…" aria-label="Rechercher dans le wiki" autocomplete="off"></form><div class="fullscreen-card"><div class="fullscreen-header"><span class="fullscreen-id">#1473</span><span class="fullscreen-status status-review">review</span></div><h2 class="fullscreen-title">VSCODE / Problems - grouper par SERVICE</h2><div class="fullscreen-meta"><div class="task-avatar" style="background:#0a3069">C</div><span class="fs-who">Claude</span><span>Classified 2026-12-30</span><span>by key:c6597e8c-4d84-44f1-821e-8f9ad6720cf6</span></div><div class="fullscreen-desc"><p><strong>TL;DR</strong> — « Service problems » listait <code>host / service</code> à plat ; il groupe maintenant par service (pire problème non traité en premier), avec les hosts en enfants.</p>
+<p>Dans la vue <strong>Problems</strong> de l'extension VS Code, les problèmes de service sont listés à plat (<code>host / service</code>). Les regrouper par <strong>service</strong>, avec les hosts concernés en enfants.</p>
+<p><strong>Avant</strong></p>
+<pre><code>Service problems
+  host 1 / SERVICE1 WARNING
+  host 2 / SERVICE1 CRITICAL
+</code></pre>
+<p><strong>Après</strong></p>
+<pre><code>Service problems
+  SERVICE 1
+    Host 1 WARNING
+    Host 2 CRITICAL
+</code></pre>
+<p>etc.</p>
+<h2>Résolution</h2>
+<h3>Modifications</h3>
+<ul>
+<li><code>vscode/src/status.js</code> : nouvelle fonction pure <code>groupByService(services)</code> → <code>[{ description, services }]</code>. Elle garde l'ordre d'entrée (celui de <code>sortServiceProblems</code>).</li>
+<li><code>vscode/src/extension.js</code> : nouveau nœud <code>problemservice</code> entre « Service problems » et les hosts.</li>
+<li>Libellé = nom du service, description <code>N host(s)</code>, déplié par défaut.</li>
+<li>Icône = icône d'état du pire host du groupe, id <code>problemservice:&lt;service&gt;</code>.</li>
+<li>Les lignes host sous un service (scope <code>problem</code>) n'affichent plus que le nom du host.</li>
+<li><code>vscode/README.md</code> : section « Service problems » mise à jour.</li>
+<li><code>.gitignore</code> : <code>.pdm-python</code> (pointeur local de PDM, recréé par <code>pdm run</code>, que le <code>git add -A</code> de <code>publish.sh</code> aurait commité).</li>
+</ul>
+<h3>Comportements obtenus</h3>
+<pre><code>Service problems          3
+  HTTP                    1 host
+    web01                 CRITICAL
+  DISK                    2 hosts
+    web01                 WARNING
+    db01                  CRITICAL · downtime
+</code></pre>
+<ul>
+<li>Le service dont le pire problème non traité est le plus grave vient en premier. Dans un groupe : non traités d'abord, puis état le plus grave, puis nom du host.</li>
+<li>Le compteur de « Service problems » reste le nombre de problèmes (pas le nombre de services). Le badge de la vue est inchangé.</li>
+<li><code>nagioscli.hideHandled</code> filtre avant le regroupement, donc un service dont tous les hosts sont traités disparaît.</li>
+<li>Les lignes host gardent <code>contextValue</code> <code>service.problem</code> / <code>service.handled</code> : Force check, Acknowledge et Open in Nagios marchent comme avant. Le nœud service n'a pas d'action (<code>nodeTarget</code> → null).</li>
+</ul>
+<h3>Garde-fous</h3>
+<ul>
+<li><code>status.test.js</code> : <code>groupByService</code> (ordre conservé, liste vide).</li>
+<li><code>extension.test.js</code> : nouveau test (ordre des groupes, libellés, icône warning/error, état inconnu sans couleur, enfants, <code>hideHandled</code>). Le test existant des items de service est adapté au nouveau niveau.</li>
+<li><code>pdm run vscode-check</code> : biome + tsc + node --test, couverture 100 % lignes / 99,11 % branches.</li>
+</ul></div><div class="wiki-nav"><a href="index.html">← retour à vscode</a> · <a href="../log/2026-12-30.html">voir log</a></div></div><footer class="wiki-footer">Modifié le 2026-12-30 17:27:10</footer></main></div></body></html>

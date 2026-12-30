@@ -2,6 +2,7 @@
 
 Une page par jour, du plus récent au plus ancien. Chaque page liste les tâches classées ce jour-là.
 
+- [2026-12-30](2026-12-30.md) — 1 task(s)
 - [2026-12-06](2026-12-06.md) — 1 task(s)
 - [2026-11-25](2026-11-25.md) — 2 task(s)
 - [2026-10-02](2026-10-02.md) — 2 task(s)

@@ -4,9 +4,10 @@ vscode/ — sidebar of host/service problems, all hosts, service groups and host
 
 Section: `vscode`
 
-## En cours (1)
+## En cours (2)
 
 - [VSCODE / Service groups et host groups dans l'arbre](vscode-service-groups-et-host-groups-dans-l-arbre-1134.md) — _review_
+- [VSCODE / Problems - grouper par SERVICE](vscode-problems-grouper-par-service-1473.md) — _review_
 
 ## Archivé (1)
 
