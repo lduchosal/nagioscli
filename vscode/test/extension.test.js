@@ -213,12 +213,75 @@ test('tree: host and service items carry icon, context value, tooltip, command',
   assert.equal(acked.iconPath.id, 'bell-slash');
   assert.doesNotMatch(acked.tooltip.value, /`/);
 
-  const [http, , dbDisk] = await controller.tree.getChildren(services);
+  const [httpGroup, diskGroup] = await controller.tree.getChildren(services);
+  const [http] = await controller.tree.getChildren(httpGroup);
   const svcItem = controller.tree.getTreeItem(http);
-  assert.equal(svcItem.label, 'web01 / HTTP');
-  assert.equal(svcItem.id, 'problem:service:web01/HTTP');
+  assert.equal(svcItem.label, 'web01');
+  assert.equal(svcItem.id, 'problem:HTTP:service:web01/HTTP');
   assert.equal(svcItem.contextValue, 'service.problem');
+  const [, dbDisk] = await controller.tree.getChildren(diskGroup);
   assert.equal(controller.tree.getTreeItem(dbDisk).contextValue, 'service.handled');
+});
+
+test('tree: Service problems are grouped by service, hosts as children (ken #1473)', async (t) => {
+  const { controller } = await setup(t);
+  const [, services] = await roots(controller);
+  const groups = await controller.tree.getChildren(services);
+  // HTTP first: its worst problem (web01 CRITICAL, unhandled) outranks DISK's.
+  assert.deepEqual(
+    groups.map((g) => [g.kind, g.description]),
+    [
+      ['problemservice', 'HTTP'],
+      ['problemservice', 'DISK'],
+    ],
+  );
+  const [httpItem, diskItem] = groups.map((g) => controller.tree.getTreeItem(g));
+  assert.deepEqual(
+    [httpItem, diskItem].map((i) => [i.label, i.description, i.collapsibleState, i.id]),
+    [
+      ['HTTP', '1 host', 2, 'problemservice:HTTP'],
+      ['DISK', '2 hosts', 2, 'problemservice:DISK'],
+    ],
+  );
+  assert.equal(httpItem.iconPath.id, 'error');
+  // DISK: unhandled web01 WARNING sorts before db01 CRITICAL in downtime.
+  assert.equal(diskItem.iconPath.id, 'warning');
+  assert.equal(diskItem.iconPath.color.id, 'list.warningForeground');
+  assert.equal(diskItem.contextValue, 'problemservice');
+  assert.equal(diskItem.tooltip.value, '**DISK**\n\n2 hosts');
+  assert.equal(nodeTarget(groups[1]), null);
+
+  const disks = await controller.tree.getChildren(groups[1]);
+  assert.deepEqual(
+    disks.map((n) => {
+      const item = controller.tree.getTreeItem(n);
+      return [item.label, item.description, item.collapsibleState];
+    }),
+    [
+      ['web01', 'WARNING', 0],
+      ['db01', 'CRITICAL · downtime', 0],
+    ],
+  );
+  assert.deepEqual(await controller.tree.getChildren(disks[0]), []);
+
+  stub.settings['nagioscli.hideHandled'] = true;
+  const [, visible] = await roots(controller);
+  const kept = await controller.tree.getChildren(visible);
+  assert.deepEqual(
+    kept.map((g) => [g.description, g.services.length]),
+    [
+      ['HTTP', 1],
+      ['DISK', 1],
+    ],
+  );
+  // A state the extension does not know: neutral icon, no theme colour.
+  const odd = controller.tree.getTreeItem({
+    kind: 'problemservice',
+    description: 'ODD',
+    services: [{ host_name: 'x', description: 'ODD', status: 99 }],
+  });
+  assert.equal(odd.iconPath.id, 'circle-outline');
+  assert.equal(odd.iconPath.color, undefined);
 });
 
 test('tree: All hosts expand to their services, sorted, lazily fetched', async (t) => {

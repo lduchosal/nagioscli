@@ -5,7 +5,9 @@ Nagios Core state in the VS Code sidebar, driven by the same
 
 - **Host problems**: DOWN / UNREACHABLE hosts, unhandled first.
 - **Service problems**: WARNING / CRITICAL / UNKNOWN services (the CLI's
-  `nagioscli problems`), unhandled first, then worst state. A badge on the
+  `nagioscli problems`), grouped by service with the affected hosts
+  underneath; unhandled first, then worst state (the service with the
+  worst unhandled problem comes first). A badge on the
   view counts the problems nobody has acknowledged or put in downtime.
 - **All hosts**: every monitored host; expand one to see its services.
 - **Service groups**: every service group (objectjson.cgi), with its

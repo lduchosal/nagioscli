@@ -207,6 +207,19 @@ test('group problems: members matched by host, or by host + service', () => {
   assert.deepEqual(s.serviceGroupProblems(group, serviceProblems), [serviceProblems[0]]);
 });
 
+test('groupByService: one group per description, input order kept (ken #1473)', () => {
+  const rows = [
+    { host_name: 'web01', description: 'HTTP', status: 16 },
+    { host_name: 'web01', description: 'DISK', status: 16 },
+    { host_name: 'web02', description: 'HTTP', status: 4 },
+  ];
+  assert.deepEqual(s.groupByService(rows), [
+    { description: 'HTTP', services: [rows[0], rows[2]] },
+    { description: 'DISK', services: [rows[1]] },
+  ]);
+  assert.deepEqual(s.groupByService([]), []);
+});
+
 test('groupDescription and groupIcon', () => {
   assert.equal(s.groupDescription(0, []), '');
   assert.equal(s.groupDescription(1, []), '1 member');

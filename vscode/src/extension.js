@@ -9,6 +9,7 @@ const vscode = require('vscode');
 const { loadConfig } = require('./config');
 const { NagiosApi } = require('./api');
 const {
+  groupByService,
   groupDescription,
   groupIcon,
   hostGroupProblems,
@@ -42,9 +43,11 @@ const GROUP_LABELS = {
 /** @typedef {import('./api').ServiceGroup} ServiceGroup */
 /** @typedef {import('./config').NagiosConfig} NagiosConfig */
 /**
- * Tree nodes. `scope` drives the display (`problem` rows are leaves, `group`
- * service rows carry their host name); `path` makes the tree item id unique
- * when the same host / service shows up under several parents.
+ * Tree nodes. `scope` drives the display (`problem` rows are leaves — a
+ * service problem sits under its `problemservice` node and shows its host
+ * name only; `group` service rows carry `host / service`); `path` makes the
+ * tree item id unique when the same host / service shows up under several
+ * parents.
  * @typedef {{ kind: 'group', key: 'hosts', items: Host[] }
  *   | { kind: 'group', key: 'services', items: Service[] }
  *   | { kind: 'group', key: 'all', items: Host[] }
@@ -52,6 +55,7 @@ const GROUP_LABELS = {
  *   | { kind: 'group', key: 'hostgroups', items: HostGroup[] }
  *   | { kind: 'servicegroup', group: ServiceGroup }
  *   | { kind: 'hostgroup', group: HostGroup }
+ *   | { kind: 'problemservice', description: string, services: Service[] }
  *   | { kind: 'host', host: Host, scope: Scope, path: string }
  *   | { kind: 'service', service: Service, scope: Scope, path: string }
  *   | { kind: 'message', text: string }} Node
@@ -210,6 +214,7 @@ class StatusTreeProvider {
     }
     if (node.kind === 'hostgroup' || node.kind === 'servicegroup')
       return this.nagiosGroupItem(node);
+    if (node.kind === 'problemservice') return this.problemServiceItem(node);
     return node.kind === 'host' ? this.hostItem(node) : this.serviceItem(node);
   }
 
@@ -229,6 +234,26 @@ class StatusTreeProvider {
     const alias = group.alias && group.alias !== group.name ? `\n\n${group.alias}` : '';
     item.tooltip = new vscode.MarkdownString(`**${group.name}**${alias}`);
     item.contextValue = node.kind;
+    return item;
+  }
+
+  /**
+   * A service under "Service problems" (ken #1473): its hosts in problem
+   * are the children, the icon is the one of the worst (first) of them.
+   * @param {Extract<Node, { kind: 'problemservice' }>} node
+   * @returns {vscode.TreeItem}
+   */
+  problemServiceItem(node) {
+    const { description, services } = node;
+    const item = new vscode.TreeItem(description, vscode.TreeItemCollapsibleState.Expanded);
+    item.id = `problemservice:${description}`;
+    const count = services.length;
+    item.description = `${count} host${count > 1 ? 's' : ''}`;
+    const [worst] = services;
+    const [icon, color] = stateIcon(serviceState(worst.status), worst);
+    item.iconPath = new vscode.ThemeIcon(icon, color ? new vscode.ThemeColor(color) : undefined);
+    item.tooltip = new vscode.MarkdownString(`**${description}**\n\n${item.description}`);
+    item.contextValue = 'problemservice';
     return item;
   }
 
@@ -270,8 +295,12 @@ class StatusTreeProvider {
   serviceItem(node) {
     const { service } = node;
     const state = serviceState(service.status);
-    const label =
-      node.scope === 'all' ? service.description : `${service.host_name} / ${service.description}`;
+    const labels = {
+      all: service.description,
+      problem: service.host_name,
+      group: `${service.host_name} / ${service.description}`,
+    };
+    const label = labels[node.scope];
     const item = new vscode.TreeItem(label);
     item.id = `${node.path}:service:${service.host_name}/${service.description}`;
     item.description = serviceDescription(service, this.deps.now());
@@ -306,6 +335,10 @@ class StatusTreeProvider {
   async getChildren(node) {
     if (!node) return this.roots();
     if (node.kind === 'group') return this.groupChildren(node);
+    if (node.kind === 'problemservice') {
+      const path = `problem:${node.description}`;
+      return node.services.map((service) => ({ kind: 'service', service, scope: 'problem', path }));
+    }
     const { api } = this;
     if (!api) return [];
     if (node.kind === 'host' && node.scope !== 'problem') {
@@ -372,11 +405,10 @@ class StatusTreeProvider {
   groupChildren(node) {
     switch (node.key) {
       case 'services':
-        return node.items.map((service) => ({
-          kind: 'service',
-          service,
-          scope: 'problem',
-          path: 'problem',
+        return groupByService(node.items).map(({ description, services }) => ({
+          kind: 'problemservice',
+          description,
+          services,
         }));
       case 'hosts':
         return node.items.map((host) => ({

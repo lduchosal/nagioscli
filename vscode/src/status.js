@@ -301,6 +301,25 @@ function serviceGroupProblems(group, serviceProblems) {
 }
 
 /**
+ * Service problems grouped by service description (ken #1473). Groups and
+ * their hosts keep the order of `services` — pass it through
+ * sortServiceProblems so the group with the worst unhandled problem comes
+ * first, and its worst host on top.
+ * @param {Service[]} services
+ * @returns {{ description: string, services: Service[] }[]}
+ */
+function groupByService(services) {
+  /** @type {Map<string, Service[]>} */
+  const groups = new Map();
+  for (const svc of services) {
+    const rows = groups.get(svc.description);
+    if (rows) rows.push(svc);
+    else groups.set(svc.description, [svc]);
+  }
+  return [...groups].map(([description, rows]) => ({ description, services: rows }));
+}
+
+/**
  * "4 members · 1 problem" (members omitted when Nagios did not list them).
  * @param {number} memberCount
  * @param {(Service | Host)[]} problems
@@ -327,6 +346,7 @@ function groupIcon(problems) {
 }
 
 module.exports = {
+  groupByService,
   groupDescription,
   groupIcon,
   hostGroupProblems,
